@@ -1,0 +1,222 @@
+Prompt for Section B – Question 3(a)
+
+You are an expert in biomedical signal processing with deep knowledge of ECG analysis and peer-reviewed medical literature.
+Your task is to research and describe a state-of-the-art QRS detection algorithm that is more robust to noise than the Pan–Tompkins algorithm.
+
+--------------------------------------------------
+
+1. Algorithm Name & Key Papers
+
+- Search for peer-reviewed papers on robust QRS detection algorithms
+- Focus on publications after 2010 in IEEE, ACM, or recognized medical journals
+- Provide ONLY papers that can be verified to exist
+- DO NOT invent paper titles, authors, algorithms, datasets, or citations
+- If a paper or method cannot be verified, explicitly state:
+  “I cannot verify this source.”
+
+For each algorithm, provide 2–3 foundational papers including:
+- Algorithm name
+- Authors and publication year
+- Journal or conference name
+- Valid DOI or PubMed ID
+- Brief summary of the paper’s main contribution
+
+--------------------------------------------------
+
+2. Algorithm Requirements
+
+The selected algorithm must:
+- Handle baseline wander and motion artifacts
+- Be robust to varying QRS morphologies
+- Have published validation on standard ECG datasets
+  (e.g., MIT-BIH Arrhythmia Database)
+
+--------------------------------------------------
+
+3. Mathematical Foundation
+
+Provide a step-by-step mathematical description of the algorithm, including:
+- Signal preprocessing and filtering equations
+- Feature extraction or transformation steps
+- Decision logic or classification criteria
+
+Clearly explain why and how this approach is more robust to noise than the Pan–Tompkins algorithm.
+
+--------------------------------------------------
+
+4. Implementation Details (Python)
+
+List only verified Python libraries that could be used to implement this algorithm.
+
+Each library must:
+- Be available on PyPI (provide exact package name)
+- Be actively maintained (last update within the past 3 years)
+- Have official documentation
+
+For each library, provide:
+- PyPI package name
+- PyPI URL
+- Brief description of how it supports implementation
+
+If no suitable library exists, clearly state:
+“This method would need to be implemented from scratch.”
+
+--------------------------------------------------
+
+5. Verification Protocol (Mandatory)
+
+Before including any paper or library:
+- Verify its existence using a web search
+- Provide the direct DOI or official URL
+- If verification is not possible, explicitly state:
+  “I cannot verify this exists.”
+
+--------------------------------------------------
+
+Critical Constraints (Must Follow)
+
+- Do not hallucinate papers, authors, algorithms, datasets, or libraries
+- Do not guess missing information
+- Prefer stating uncertainty over providing incorrect information
+- All claims must be verifiable
+
+--------------------------------------------------
+
+Follow-Up Verification Instructions
+
+After providing the response, be prepared to answer the following for each item mentioned:
+
+For each paper:
+1. Exact DOI
+2. First author’s name and institution
+3. Database where it is indexed (IEEE Xplore, PubMed, etc.)
+
+For each Python library:
+1. PyPI installation command
+2. GitHub repository URL
+3. Example import statement
+
+If any of these details cannot be provided, remove that item from the recommendations.
+
+
+
+
+
+(b) MATHEMATICAL VALIDATION BEFORE CODING:
+
+**VALIDATION PROTOCOL:**
+
+1. **Request Formal Mathematical Derivation:**
+   ```
+   For the algorithm you suggested, provide:
+   - Complete mathematical formulation with all equations
+   - Definition of all variables and parameters
+   - Step-by-step derivation of key formulas
+   - Boundary conditions and assumptions
+   ```
+
+2. **Cross-Reference with Known Methods:**
+   ```
+   How does this algorithm relate to established methods like:
+   - Pan-Tompkins algorithm
+   - Wavelet-based detection
+   - Matched filtering
+   
+   Where does it differ mathematically? Show the differences in equations.
+   ```
+
+3. **Dimensional Analysis:**
+   ```
+   For each equation:
+   - What are the units of each variable?
+   - Do the units balance on both sides?
+   - What should be the range of output values?
+   ```
+
+4. **Synthetic Test Cases:**
+   ```
+   Let's validate the math with simple test cases:
+   
+   Input: A synthetic ECG with known R-peaks at 1-second intervals
+   Expected output: RR interval = 1.0s, HR = 60 BPM
+   
+   Walk through your algorithm step-by-step with this input.
+   Show all intermediate calculations.
+   ```
+
+5. **Edge Case Analysis:**
+   ```
+   What happens mathematically when:
+   - Signal amplitude is zero?
+   - All values are equal (flat line)?
+   - Sampling rate approaches infinity or zero?
+   - Input contains NaN or infinite values?
+   
+   Show the mathematical behavior in each case.
+   ```
+
+6. **Numerical Stability Check:**
+   ```
+   Analyze potential numerical issues:
+   - Are there divisions by zero?
+   - Could intermediate values overflow/underflow?
+   - Are there subtractions of nearly equal numbers?
+   - Do we need numerical stabilization techniques?
+   ```
+
+7. **Algorithm Complexity Analysis:**
+   ```
+   What is the computational complexity?
+   - Time complexity: O(?)
+   - Space complexity: O(?)
+   - Show why based on the mathematical operations
+   ```
+
+8. **Comparison with Reference Implementation:**
+   ```
+   Compare your mathematical formulation with the original paper's equations.
+   Identify any discrepancies.
+   
+   If available, compare with standard implementations (e.g., scipy.signal, 
+   biosppy) to verify mathematical equivalence.
+   ```
+
+**EXAMPLE VALIDATION DIALOGUE:**
+
+```
+Me: You suggested using a moving average of squared differences. Write out 
+the exact equation.
+
+LLM: y[n] = (1/W) * Σ(x[n-k]²) for k=0 to W-1
+
+Me: What are the dimensions?
+- x: voltage (mV)
+- W: samples (dimensionless)
+- y: ?
+
+LLM: y should be mV², which would make the heart rate calculation 
+dimensionally incorrect...
+
+Me: Exactly. How would you fix this?
+
+LLM: We should normalize by the window size AND take the square root...
+[continues with corrected math]
+```
+
+**VALIDATION TOOLS:**
+
+- **Symbolic Math**: Use SymPy to verify algebraic manipulations
+- **Unit Testing**: Implement the math in a test function with known inputs
+- **Numerical Verification**: Compare with standard libraries (NumPy, SciPy)
+- **Sanity Checks**: Does the output range make physiological sense?
+
+**RED FLAGS TO WATCH FOR:**
+
+- Vague mathematical descriptions ("apply a filter")
+- Missing parameter definitions
+- Unexplained magic numbers
+- Dimensionally inconsistent equations
+- Algorithms that claim to "learn" without training data
+- Methods that violate information theory (e.g., perfect reconstruction from 
+  lossy compression)
+

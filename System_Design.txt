@@ -1,0 +1,172 @@
+SECTION C — SYSTEM DESIGN & REAL-TIME ARCHITECTURE (SIMPLIFIED)
+
+========================================================
+Q4(a) Handling Continuous ECG Streams with Clock Issues
+========================================================
+
+CORE IDEA:
+Never trust device timestamps for calculations.
+Use sample order (sequence numbers) as the single source of truth.
+
+--------------------------------------------------------
+1. HOW WE HANDLE OUT-OF-ORDER DATA & CLOCK JUMPS
+--------------------------------------------------------
+
+Each ECG sample is assigned a sequence number:
+0, 1, 2, 3, ...
+
+• Sequence numbers never go backward  
+• Heart-rate windows are based ONLY on sequence numbers  
+• Device timestamps are used only to detect clock problems  
+
+This makes the system immune to:
+✓ Network delays  
+✓ Out-of-order packets  
+✓ Backward clock jumps  
+
+--------------------------------------------------------
+2. CLOCK JUMP DETECTION (SAFETY MONITORING)
+--------------------------------------------------------
+
+If device time suddenly goes backward:
+• We detect it immediately
+• We log the event
+• We flag data quality
+
+IMPORTANT:
+Clock jumps DO NOT affect heart-rate calculation.
+They only affect the quality label shown to clinicians.
+
+--------------------------------------------------------
+3. BUFFERING & MEMORY SAFETY
+--------------------------------------------------------
+
+We use fixed-size buffers with strict limits:
+
+• Small buffer for reordering late samples (10 seconds max)
+• Only two 5-minute windows kept in memory
+• Old data is discarded immediately after use
+
+Result:
+✓ Memory usage stays constant
+✓ Works for 24+ hour monitoring
+✓ Safe for embedded medical devices
+
+--------------------------------------------------------
+4. HEART-RATE WINDOW LOGIC
+--------------------------------------------------------
+
+Each 5-minute window contains a fixed number of samples.
+
+• Windows are finalized only when all samples arrive
+• HR is computed once per window
+• After computation, the window is deleted
+
+No historical raw ECG is kept in memory.
+
+--------------------------------------------------------
+5. FILTER CONTINUITY (NO EDGE ARTIFACTS)
+--------------------------------------------------------
+
+ECG filters keep internal state.
+We solve this by:
+
+• Using ONE continuous filter for the entire session
+• Never resetting filters at window boundaries
+
+This avoids artificial spikes or drops at window edges.
+
+--------------------------------------------------------
+6. MISSING DATA HANDLING
+--------------------------------------------------------
+
+If samples are missing:
+
+• Very small gaps → interpolate
+• Medium gaps → mark quality warning
+• Large gaps → mark window incomplete
+
+We NEVER assume data is continuous when it isn’t.
+
+--------------------------------------------------------
+7. DATA QUALITY FLAGS (CLINICAL TRANSPARENCY)
+--------------------------------------------------------
+
+Each heart-rate result includes a quality label:
+
+GREEN  → Reliable  
+YELLOW → Minor timing issue  
+ORANGE → Reduced confidence  
+RED    → Unreliable, verify manually  
+
+Heart-rate value stays the same — only confidence changes.
+
+--------------------------------------------------------
+8. DUPLICATE SAMPLE PROTECTION
+--------------------------------------------------------
+
+If the same sample arrives twice:
+• Sequence number detects duplication
+• Duplicate is discarded
+• No double-counting possible
+
+--------------------------------------------------------
+9. WHY THIS DESIGN IS SAFE & ROBUST
+--------------------------------------------------------
+
+✓ Heart-rate calculation never depends on timestamps  
+✓ Clock issues cannot corrupt measurements  
+✓ Memory usage is strictly bounded  
+✓ Full audit trail for regulators  
+✓ Clear quality indicators for clinicians  
+
+========================================================
+Q4(b) Preventing Infinite Memory Growth
+========================================================
+
+KEY RULE:
+Store results, not raw signals.
+
+--------------------------------------------------------
+WHAT WE KEEP IN MEMORY
+--------------------------------------------------------
+
+• Current ECG window only
+• Recent heart-rate values
+• Short history for dashboards
+
+--------------------------------------------------------
+WHAT WE STORE ON DISK
+--------------------------------------------------------
+
+• Final heart-rate values
+• Quality flags
+• Event logs (clock jumps, gaps)
+
+Raw ECG is written to disk only if needed.
+
+--------------------------------------------------------
+RESULT
+--------------------------------------------------------
+
+Naive design: ~2.5 GB RAM per day ❌  
+This design: ~2 MB RAM total ✅  
+
+========================================================
+Q4(c) Backward Timestamp Jumps
+========================================================
+
+KEY INSIGHT:
+Clock jumps affect reporting, not calculation.
+
+• Windows are sequence-based → always correct
+• HR math uses sample spacing → always correct
+• Clock jumps only change confidence labels
+
+Clinicians see:
+• Same HR value
+• Clear warning if timing issue occurred
+
+========================================================
+END OF SECTION C
+========================================================

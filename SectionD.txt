@@ -1,0 +1,126 @@
+SECTION D — SIMPLIFIED VERSION (PLAIN TEXT)
+
+--------------------------------------------------
+Q5. PLANNING & RISK THINKING
+--------------------------------------------------
+
+(a) 4-WEEK SPRINT PLAN (EASY TO UNDERSTAND)
+
+GOAL:
+Deploy and test the ECG heart-rate system in hospitals within 4 weeks, while
+handling ethics approval and technical risks safely.
+
+--------------------------------------------------
+WEEK 1: SETUP & FOUNDATIONS
+--------------------------------------------------
+- Kickoff meeting with all stakeholders
+- Submit ethics application for Hospital A
+- Complete firmware integration early (critical task)
+- Set up backend, data pipeline, and testing framework
+- Prepare Hospital B logistics and staff training
+
+KEY OUTCOME:
+Firmware ready, backend deployed, ethics submitted
+
+--------------------------------------------------
+WEEK 2: TESTING & HOSPITAL B DEPLOYMENT
+--------------------------------------------------
+- Firmware engineer unavailable, tech lead handles issues
+- Test system using recorded ECG data
+- Install system at Hospital B
+- Train Hospital B staff
+
+KEY OUTCOME:
+Hospital B ready for pilot, system stable
+
+--------------------------------------------------
+WEEK 3: PILOT & ETHICS CHECK
+--------------------------------------------------
+- Start small pilot at Hospital B (2–3 patients)
+- Closely monitor system performance
+- Ethics approval decision expected for Hospital A
+- If delayed, extend Hospital B pilot
+
+KEY OUTCOME:
+Pilot running smoothly, early issues identified
+
+--------------------------------------------------
+WEEK 4: FULL PILOT & STABILIZATION
+--------------------------------------------------
+- Deploy system at Hospital A (if approved)
+- Expand pilot at Hospital B
+- Monitor both hospitals
+- Complete documentation and handoff
+
+KEY OUTCOME:
+At least one hospital fully operational (regulatory goal met)
+
+--------------------------------------------------
+(b) TOP RISKS & HOW WE HANDLE THEM
+--------------------------------------------------
+
+RISK 1: Firmware Engineer Unavailable
+- Finish firmware work in Week 1
+- Share knowledge and document everything
+- Arrange emergency on-call support if needed
+
+RISK 2: Ethics Approval Delay
+- Continue and expand Hospital B pilot
+- Keep alternative hospital option ready
+- Adjust milestones without missing regulatory goals
+
+RISK 3: Algorithm Performance Issues
+- Start with small pilot
+- Compare results with hospital monitors
+- Fix issues before expanding pilot
+
+--------------------------------------------------
+Q6. MID-SPRINT CRISIS (SIMPLIFIED)
+--------------------------------------------------
+
+ISSUE:
+Our heart-rate readings are 10–15% higher than hospital monitors in 4 out of
+12 patients.
+
+--------------------------------------------------
+INVESTIGATION APPROACH
+--------------------------------------------------
+1. Confirm the issue with real data
+2. Check timing, window size, and sampling rate differences
+3. Review peak detection logic
+4. Compare results with manual ECG counts (ground truth)
+
+--------------------------------------------------
+WHAT WE DO IMMEDIATELY
+--------------------------------------------------
+- Pause new patient enrollment
+- Continue monitoring existing patients
+- Investigate and fix root cause within 48 hours
+
+--------------------------------------------------
+PAUSE OR CONTINUE THE PILOT?
+--------------------------------------------------
+
+RECOMMENDATION: CONDITIONAL CONTINUE
+
+WHY:
+- Hospital monitors remain the primary safety system
+- Our system is supplemental only
+- Continuing allows valuable real-world data collection
+
+SAFETY CONDITIONS:
+- No new patients added
+- Daily review of data
+- Clear escalation plan
+- Immediate pause if risk increases
+
+--------------------------------------------------
+FINAL DECISION RULE
+--------------------------------------------------
+- If clinical decisions depend on our readings → PAUSE
+- If our system is observational only → CONTINUE WITH SAFEGUARDS
+- If unsure → PAUSE FOR SAFETY
+
+--------------------------------------------------
+END OF SECTION D
+--------------------------------------------------
